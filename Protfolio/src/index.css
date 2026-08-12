@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+}
+
+/* Text selection */
+::selection {
+  background: rgba(0, 102, 255, 0.35);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edeeee;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0066FF;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #003fa3;
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs tracking-widest uppercase text-accent flex items-center gap-2;
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-2xl backdrop-blur-sm transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-card-hover;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:shadow-glow active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border px-6 py-3 text-sm font-semibold text-ink transition-all duration-200 hover:border-accent hover:text-accent active:scale-[0.98];
+  }
+
+  .chip {
+    @apply rounded-full bg-white/70 border border-border px-3 py-1 text-xs text-ink-secondary;
+  }
+}
